@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "issueloc-bench"
+version = "0.1.0"
+description = "CLI-first research toolkit for file-level issue localization benchmarking."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Mohammad Nour Al Awad", email = "MohammadNourAlAwad@itmo.ru" },
+  { name = "Sergey Ivanov", email = "svivanov@itmo.ru" },
+]
+keywords = ["benchmark", "issue-localization", "research", "evaluation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Testing",
+]
+[project.optional-dependencies]
+agent = [
+  "mini-swe-agent==1.17.5",
+]
+stats = [
+  "numpy>=1.26.0",
+  "matplotlib>=3.8.0",
+]
+dev = [
+  "pytest>=8.2.0",
+]
+all = [
+  "mini-swe-agent==1.17.5",
+  "numpy>=1.26.0",
+  "matplotlib>=3.8.0",
+  "pytest>=8.2.0",
+]
+
+[project.scripts]
+issueloc-bench = "localization_bench.run_cli.cli:main"
+issueloc-bench-agent = "localization_bench.runners.agent_runner.cli:main"
+issueloc-bench-eval = "localization_bench.localization_eval.cli:main"
+issueloc-bench-build-dataset = "localization_bench.snapshot_builders.build_issueloc_bench_dataset:main"
+issueloc-bench-export-summaries = "localization_bench.stats.runs_stats.export_summaries:main"
+issueloc-bench-paired-stats = "localization_bench.stats.runs_stats.paired_model_comparisons:main"
+issueloc-bench-bench-stats = "localization_bench.stats.bench_stats.calc_stats:main"
+issueloc-bench-paper-figure = "localization_bench.stats.runs_stats.make_model_allocation_figures:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["localization_bench*"]
+exclude = [
+  "localization_bench.tests*",
+  "localization_bench.out*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["localization_bench/tests"]

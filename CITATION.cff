@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use IssueLoc-Bench in research, please cite this software and the associated paper."
+title: "IssueLoc-Bench"
+type: software
+version: 0.1.0
+date-released: 2026-03-22
+license: MIT
+authors:
+  - given-names: "Mohammad Nour"
+    family-names: "Al Awad"
+    email: "MohammadNourAlAwad@itmo.ru"
+    affiliation: "ITMO University"
+  - given-names: "Sergey"
+    family-names: "Ivanov"
+    email: "svivanov@itmo.ru"
+    affiliation: "ITMO University"
+repository-code: "https://github.com/mohammad-nour-alawad/IssueLoc-bench"

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual envs
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary and logs
+*.log
+*.tmp
+*.temp
+
+# Local datasets and cache
+issue-commit-dataset/
+issueloc-bench-dataset/
+localization_bench/.repos_cache/
+
+# Benchmark outputs
+localization_bench/out/runs/
+localization_bench/out/tmp_workspaces/
+
+/localization_bench/out/*
+!/localization_bench/out/reports/
+!/localization_bench/out/reports/**
+!/localization_bench/out/*.zip

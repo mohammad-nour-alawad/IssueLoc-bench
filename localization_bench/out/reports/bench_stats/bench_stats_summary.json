@@ -1,0 +1,272 @@
+{
+  "manifest_root": "issueloc_bench_manifest",
+  "dataset_root": null,
+  "splits": [
+    "test",
+    "transformed_swe_bench"
+  ],
+  "instances": 999,
+  "instances_by_split": {
+    "test": 500,
+    "transformed_swe_bench": 499
+  },
+  "gold_set_size_distribution": {
+    "count": 999,
+    "min": 1,
+    "max": 82,
+    "avg": 1.7568,
+    "median": 1.0,
+    "p90": 3.0,
+    "p95": 4.0,
+    "stddev": 3.0834,
+    "size_counts": {
+      "1": 706,
+      "2": 161,
+      "3": 57,
+      "4": 32,
+      "5": 12,
+      "6": 8,
+      "7": 2,
+      "8": 1,
+      "9": 6,
+      "10": 6,
+      "11": 3,
+      "12": 1,
+      "13": 1,
+      "21": 1,
+      "23": 1,
+      "82": 1
+    }
+  },
+  "repo_size_distribution": {
+    "count": 0,
+    "min": 0,
+    "max": 0,
+    "avg": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "stddev": 0.0,
+    "coverage_instances": 0,
+    "coverage_rate": 0.0,
+    "missing_instances": 999,
+    "source_counts": {},
+    "bucket_counts": {}
+  },
+  "language_distribution": {
+    "gold_files": {
+      "total": 1755,
+      "unique_labels": 22,
+      "top": [
+        {
+          "label": "Python",
+          "count": 1056,
+          "ratio": 0.601709
+        },
+        {
+          "label": "Other/Unknown",
+          "count": 140,
+          "ratio": 0.079772
+        },
+        {
+          "label": "Go",
+          "count": 100,
+          "ratio": 0.05698
+        },
+        {
+          "label": "Rust",
+          "count": 92,
+          "ratio": 0.052422
+        },
+        {
+          "label": "Java",
+          "count": 78,
+          "ratio": 0.044444
+        },
+        {
+          "label": "TypeScript",
+          "count": 78,
+          "ratio": 0.044444
+        },
+        {
+          "label": "JSON",
+          "count": 60,
+          "ratio": 0.034188
+        },
+        {
+          "label": "JavaScript",
+          "count": 40,
+          "ratio": 0.022792
+        },
+        {
+          "label": "Markdown",
+          "count": 39,
+          "ratio": 0.022222
+        },
+        {
+          "label": "CSS",
+          "count": 19,
+          "ratio": 0.010826
+        },
+        {
+          "label": "HTML",
+          "count": 12,
+          "ratio": 0.006838
+        },
+        {
+          "label": "Dockerfile",
+          "count": 7,
+          "ratio": 0.003989
+        },
+        {
+          "label": "Shell",
+          "count": 7,
+          "ratio": 0.003989
+        },
+        {
+          "label": "Svelte",
+          "count": 7,
+          "ratio": 0.003989
+        },
+        {
+          "label": "Lua",
+          "count": 5,
+          "ratio": 0.002849
+        },
+        {
+          "label": "Makefile",
+          "count": 3,
+          "ratio": 0.001709
+        },
+        {
+          "label": "XML",
+          "count": 3,
+          "ratio": 0.001709
+        },
+        {
+          "label": "reStructuredText",
+          "count": 3,
+          "ratio": 0.001709
+        },
+        {
+          "label": "C",
+          "count": 2,
+          "ratio": 0.00114
+        },
+        {
+          "label": "PowerShell",
+          "count": 2,
+          "ratio": 0.00114
+        }
+      ],
+      "other_count": 2,
+      "other_ratio": 0.00114
+    },
+    "repo_files": {
+      "total": 0,
+      "unique_labels": 0,
+      "top": [],
+      "other_count": 0,
+      "other_ratio": 0.0
+    },
+    "repo_language_available": false
+  },
+  "gold_file_type_proportions": {
+    "total_gold_files": 1755,
+    "tests": {
+      "count": 112,
+      "ratio": 0.063818
+    },
+    "config": {
+      "count": 174,
+      "ratio": 0.099145
+    },
+    "docs": {
+      "count": 48,
+      "ratio": 0.02735
+    },
+    "exclusive_breakdown": {
+      "config": 165,
+      "docs": 48,
+      "other": 1430,
+      "test": 112
+    },
+    "note": "tests/config/docs ratios are non-exclusive and may overlap."
+  },
+  "comments": {
+    "instances_with_non_empty_comments": 434,
+    "comment_availability_rate": 0.434434,
+    "avg_comment_length_chars_non_empty": 1572.8387,
+    "avg_comment_length_words_non_empty": 191.5714,
+    "comment_length_chars_distribution_non_empty": {
+      "count": 434,
+      "min": 18,
+      "max": 68398,
+      "avg": 1572.8387,
+      "median": 679.0,
+      "p90": 3360.3,
+      "p95": 5708.6,
+      "stddev": 3868.6274
+    },
+    "comment_length_words_distribution_non_empty": {
+      "count": 434,
+      "min": 3,
+      "max": 4620,
+      "avg": 191.5714,
+      "median": 100.5,
+      "p90": 457.5,
+      "p95": 737.9,
+      "stddev": 339.3165
+    }
+  },
+  "per_split": {
+    "test": {
+      "instances": 500,
+      "gold_set_size_distribution": {
+        "count": 500,
+        "min": 1,
+        "max": 82,
+        "avg": 2.272,
+        "median": 1.0,
+        "p90": 4.0,
+        "p95": 6.0,
+        "stddev": 4.1639
+      },
+      "repo_size_distribution": {
+        "count": 0,
+        "min": 0,
+        "max": 0,
+        "avg": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "stddev": 0.0
+      },
+      "comment_availability_rate": 0.486
+    },
+    "transformed_swe_bench": {
+      "instances": 499,
+      "gold_set_size_distribution": {
+        "count": 499,
+        "min": 1,
+        "max": 21,
+        "avg": 1.2405,
+        "median": 1.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "stddev": 1.0623
+      },
+      "repo_size_distribution": {
+        "count": 0,
+        "min": 0,
+        "max": 0,
+        "avg": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "stddev": 0.0
+      },
+      "comment_availability_rate": 0.382766
+    }
+  }
+}

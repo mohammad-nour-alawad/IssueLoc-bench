@@ -1,0 +1,217 @@
+x-vllm-environment: &vllm-environment
+  HF_TOKEN: "${HF_TOKEN:-}"
+  VLLM_WORKER_MULTIPROC_METHOD: "spawn"
+  NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+
+x-vllm-common: &vllm-common
+  image: "${VLLM_IMAGE:-vllm/vllm-openai:v0.23.0}"
+  ipc: host
+  shm_size: "12gb"
+  restart: unless-stopped
+  stop_grace_period: 2m
+  volumes:
+    - huggingface-cache:/root/.cache/huggingface
+
+services:
+  glm47:
+    <<: *vllm-common
+    image: "${GLM47_VLLM_IMAGE:-vllm/vllm-openai:v0.23.0}"
+    profiles: ["glm47"]
+    command:
+      - --model
+      - zai-org/GLM-4.7-Flash
+      - --served-model-name
+      - glm47
+      - --api-key
+      - "${VLLM_API_KEY:-no-key}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --gpu-memory-utilization
+      - "0.93"
+      - --tensor-parallel-size
+      - "4"
+      - --enforce-eager
+      - --enable-prefix-caching
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - glm47
+      - --default-chat-template-kwargs
+      - '{"enable_thinking": false}'
+    environment:
+      <<: *vllm-environment
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3"]
+              capabilities: ["gpu"]
+    ports:
+      - "${GLM47_PORT:-5117}:8000"
+
+  gemma4-e4b:
+    <<: *vllm-common
+    image: "${GEMMA4_VLLM_IMAGE:-vllm/vllm-openai:gemma4}"
+    profiles: ["gemma4-e4b"]
+    command:
+      - --model
+      - google/gemma-4-E4B-it
+      - --served-model-name
+      - gemma-4-E4B-it
+      - --dtype
+      - auto
+      - --api-key
+      - "${VLLM_API_KEY:-no-key}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --gpu-memory-utilization
+      - "0.95"
+      - --tensor-parallel-size
+      - "4"
+      - --enforce-eager
+      - --enable-prefix-caching
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - gemma4
+      - --limit-mm-per-prompt
+      - '{"image": 24, "video": 4}'
+    environment:
+      <<: *vllm-environment
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3"]
+              capabilities: ["gpu"]
+    ports:
+      - "${GEMMA4_E4B_PORT:-5118}:8000"
+
+  qwen3-30b:
+    <<: *vllm-common
+    profiles: ["qwen3-30b"]
+    command:
+      - --model
+      - Qwen/Qwen3-30B-A3B-Instruct-2507
+      - --served-model-name
+      - Qwen3-30B-A3B-Instruct-2507
+      - --dtype
+      - auto
+      - --api-key
+      - "${VLLM_API_KEY:-no-key}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --gpu-memory-utilization
+      - "0.95"
+      - --tensor-parallel-size
+      - "4"
+      - --enforce-eager
+      - --enable-prefix-caching
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - hermes
+      - --default-chat-template-kwargs
+      - '{"enable_thinking": false}'
+    environment:
+      <<: *vllm-environment
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3"]
+              capabilities: ["gpu"]
+    ports:
+      - "${QWEN3_30B_PORT:-5119}:8000"
+
+  qwen3-coder-30b:
+    <<: *vllm-common
+    profiles: ["qwen3-coder-30b"]
+    command:
+      - --model
+      - Qwen/Qwen3-Coder-30B-A3B-Instruct
+      - --served-model-name
+      - Qwen3-Coder-30B-A3B-Instruct
+      - --dtype
+      - auto
+      - --api-key
+      - "${VLLM_API_KEY:-no-key}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --gpu-memory-utilization
+      - "0.95"
+      - --tensor-parallel-size
+      - "4"
+      - --enforce-eager
+      - --enable-prefix-caching
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - qwen3_coder
+      - --default-chat-template-kwargs
+      - '{"enable_thinking": false}'
+    environment:
+      <<: *vllm-environment
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3"]
+              capabilities: ["gpu"]
+    ports:
+      - "${QWEN3_CODER_30B_PORT:-5120}:8000"
+
+  qwen3-4b:
+    <<: *vllm-common
+    profiles: ["qwen3-4b"]
+    command:
+      - --model
+      - Qwen/Qwen3-4B-Instruct-2507
+      - --served-model-name
+      - Qwen3-4B-Instruct-2507
+      - --dtype
+      - auto
+      - --api-key
+      - "${VLLM_API_KEY:-no-key}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --gpu-memory-utilization
+      - "0.95"
+      - --tensor-parallel-size
+      - "4"
+      - --enforce-eager
+      - --enable-prefix-caching
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - hermes
+      - --default-chat-template-kwargs
+      - '{"enable_thinking": false}'
+    environment:
+      <<: *vllm-environment
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3"]
+              capabilities: ["gpu"]
+    ports:
+      - "${QWEN3_4B_PORT:-5121}:8000"
+
+volumes:
+  huggingface-cache:

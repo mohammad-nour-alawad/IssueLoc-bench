@@ -1,0 +1,9 @@
+{
+  "dataset_root": "issueloc-bench",
+  "instances": 999,
+  "repos": 165,
+  "splits_by_instances": {
+    "test": 500,
+    "transformed_swe_bench": 499
+  }
+}
